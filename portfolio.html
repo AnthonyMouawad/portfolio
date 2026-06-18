@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthony Mouawad — Administrateur Systèmes & Réseaux</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#0a0e16;
+    --bg-2:#0f1320;
+    --panel:#11192a;
+    --panel-2:#0d1422;
+    --line:#1e2a40;
+    --txt:#e7edf7;
+    --txt-dim:#8a98b3;
+    --txt-faint:#5a6a86;
+    --cyan:#2ee6d6;
+    --violet:#8b6cff;
+    --magenta:#ff5d9e;
+    --amber:#ffb454;
+    --green:#4ade80;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ambient grid background */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(46,230,214,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(46,230,214,.035) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,14,22,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .nav-links{display:flex;gap:30px}
+  .nav-links a{color:var(--txt-dim);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--cyan)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  /* ===== HERO ===== */
+  header{padding:90px 0 70px;position:relative}
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--cyan)}
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(40px,7vw,76px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin-bottom:8px;
+  }
+  h1 .accent{
+    background:linear-gradient(120deg,var(--cyan),var(--violet) 55%,var(--magenta));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .role{font-family:var(--display);font-size:clamp(18px,2.6vw,24px);color:var(--txt-dim);font-weight:500;margin-bottom:28px}
+  .lede{max-width:620px;font-size:17px;color:var(--txt-dim);margin-bottom:36px}
+  .lede strong{color:var(--txt);font-weight:600}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    font-family:var(--mono);font-size:14px;font-weight:500;
+    padding:13px 22px;border-radius:10px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:9px;transition:all .2s;border:1px solid transparent;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#06090f;font-weight:600}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(46,230,214,.5)}
+  .btn-ghost{border-color:var(--line);color:var(--txt-dim)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* status strip */
+  .status{
+    margin-top:48px;display:flex;gap:0;flex-wrap:wrap;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel-2);
+  }
+  .status div{flex:1;min-width:150px;padding:18px 22px;border-right:1px solid var(--line)}
+  .status div:last-child{border-right:none}
+  .status .k{font-family:var(--mono);font-size:12px;color:var(--txt-faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+  .status .v{font-family:var(--display);font-size:19px;font-weight:600;color:var(--txt)}
+  .status .v.live{color:var(--green);display:flex;align-items:center;gap:8px}
+  .status .v.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:64px 0;position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:44px}
+  .sec-num{font-family:var(--mono);font-size:14px;color:var(--cyan);opacity:.8}
+  .sec-title{font-family:var(--display);font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:-.01em}
+  .sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+  @media(max-width:780px){.about-grid{grid-template-columns:1fr;gap:32px}}
+  .about-text p{color:var(--txt-dim);font-size:16.5px;margin-bottom:18px}
+  .about-text strong{color:var(--txt);font-weight:600}
+  .terminal{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    font-family:var(--mono);font-size:13px;align-self:start;
+  }
+  .term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .term-bar i:nth-child(1){background:#ff5f57}
+  .term-bar i:nth-child(2){background:#febc2e}
+  .term-bar i:nth-child(3){background:#28c840}
+  .term-bar span{margin-left:8px;color:var(--txt-faint);font-size:12px}
+  .term-body{padding:18px 18px 20px;line-height:1.9}
+  .term-body .c{color:var(--cyan)}
+  .term-body .p{color:var(--violet)}
+  .term-body .o{color:var(--txt-dim)}
+  .term-body .g{color:var(--green)}
+  .term-body .cursor{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:middle;animation:blink 1.1s steps(2) infinite}
+  @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+  /* ===== EXPERIENCE ===== */
+  .exp{position:relative;padding-left:34px}
+  .exp::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--violet),transparent)}
+  .job{position:relative;margin-bottom:40px}
+  .job:last-child{margin-bottom:0}
+  .job::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 0 4px rgba(46,230,214,.12)}
+  .job.alt::before{border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,108,255,.12)}
+  .job-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 28px;transition:border-color .25s,transform .25s}
+  .job-card:hover{border-color:var(--cyan);transform:translateX(4px)}
+  .job.alt .job-card:hover{border-color:var(--violet)}
+  .job-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  .job-title{font-family:var(--display);font-size:21px;font-weight:600}
+  .job-date{font-family:var(--mono);font-size:13px;color:var(--cyan);white-space:nowrap}
+  .job.alt .job-date{color:var(--violet)}
+  .job-co{font-size:15px;color:var(--txt-dim);margin-bottom:16px}
+  .job-co .sep{color:var(--txt-faint);margin:0 8px}
+  .job ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .job ul li{position:relative;padding-left:22px;font-size:15px;color:var(--txt-dim)}
+  .job ul li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+  .job.alt ul li::before{color:var(--violet)}
+  .job ul li strong{color:var(--txt);font-weight:600}
+
+  /* ===== SKILLS ===== */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:780px){.skill-grid{grid-template-columns:1fr}}
+  .skill-cat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .skill-cat h3{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .skill-cat:nth-child(1) h3{color:var(--cyan)}
+  .skill-cat:nth-child(2) h3{color:var(--violet)}
+  .skill-cat:nth-child(3) h3{color:var(--magenta)}
+  .skill-cat h3::before{content:"";width:18px;height:2px}
+  .skill-cat:nth-child(1) h3::before{background:var(--cyan)}
+  .skill-cat:nth-child(2) h3::before{background:var(--violet)}
+  .skill-cat:nth-child(3) h3::before{background:var(--magenta)}
+  .tags{display:flex;flex-wrap:wrap;gap:9px}
+  .tag{font-family:var(--mono);font-size:13px;padding:6px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--txt-dim);transition:all .2s}
+  .tag:hover{color:var(--txt);border-color:var(--txt-faint);transform:translateY(-2px)}
+
+  /* ===== EDU + CERTS ===== */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:780px){.two-col{grid-template-columns:1fr}}
+  .block h3{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--txt-faint);margin-bottom:20px}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:14px;transition:border-color .2s}
+  .item:hover{border-color:var(--amber)}
+  .item .it-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .item .it-title{font-family:var(--display);font-weight:600;font-size:16.5px}
+  .item .it-date{font-family:var(--mono);font-size:12.5px;color:var(--amber);white-space:nowrap}
+  .item .it-sub{font-size:14px;color:var(--txt-dim);margin-top:3px}
+
+  /* ===== CONTACT ===== */
+  .contact{text-align:center;padding:80px 0 70px}
+  .contact .eyebrow{justify-content:center}
+  .contact .eyebrow::before{display:none}
+  .contact h2{font-family:var(--display);font-size:clamp(30px,5vw,52px);font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
+  .contact h2 .accent{background:linear-gradient(120deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .contact p{color:var(--txt-dim);max-width:480px;margin:0 auto 34px;font-size:16px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center}
+  footer p{font-family:var(--mono);font-size:12.5px;color:var(--txt-faint)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand"></div>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#experience">Parcours</a>
+      <a href="#skills">Stack</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Administrateur Systèmes &amp; Réseaux</div>
+    <h1>Anthony <span class="accent">Mouawad</span></h1>
+    <div class="role">Infrastructure · Virtualisation · Sécurité réseau</div>
+    <p class="lede">Je conçois, sécurise et maintiens des infrastructures IT fiables — du <strong>pare-feu FortiGate</strong> aux <strong>sauvegardes Veeam</strong>, en passant par l'<strong>Active Directory</strong> et la virtualisation <strong>Hyper-V</strong>. En alternance à Montpellier, j'aime résoudre les problèmes concrets : un VPN qui rame, un service qui ne redémarre pas, une supervision à mettre en place.</p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Me contacter →</a>
+      <a href="#experience" class="btn btn-ghost">Voir le parcours</a>
+    </div>
+
+    <div class="status reveal">
+      <div>
+        <div class="k">Statut</div>
+        <div class="v live">En poste</div>
+      </div>
+      <div>
+        <div class="k">Localisation</div>
+        <div class="v">Montpellier</div>
+      </div>
+      <div>
+        <div class="k">Expérience</div>
+        <div class="v">2+ ans</div>
+      </div>
+      <div>
+        <div class="k">Niveau</div>
+        <div class="v">Master 1</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <span class="sec-title">À propos</span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Administrateur systèmes et réseaux en alternance, je travaille au quotidien sur des environnements de production : serveurs Windows, virtualisation, sauvegarde, supervision et sécurité périmétrique.</p>
+        <p>Mon approche est <strong>pragmatique et méthodique</strong> : diagnostiquer avant d'agir, isoler la vraie cause plutôt que traiter le symptôme, et documenter pour que ça reste maintenable. Que ce soit configurer un tunnel IPsec avec cloisonnement par utilisateur, gérer un cluster de services Veeam ou cadrer une politique de pare-feu, je cherche la solution propre, pas le contournement.</p>
+        <p>Issu d'un parcours <strong>développement web</strong> (Vue.js, TypeScript), j'ai gardé le réflexe d'automatiser — notamment via <strong>PowerShell</strong> — ce qui fait gagner du temps sur l'administration.</p>
+      </div>
+      <div class="terminal reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>anthony@infra ~ %</span></div>
+        <div class="term-body">
+          <div><span class="c">$</span> <span class="o">whoami --role</span></div>
+          <div><span class="g">→ SysAdmin / NetAdmin</span></div>
+          <div style="height:8px"></div>
+          <div><span class="c">$</span> <span class="o">cat focus.txt</span></div>
+          <div><span class="p">▸</span> <span class="o">Infrastructure &amp; serveurs</span></div>
+          <div><span class="p">▸</span> <span class="o">Sécurité réseau (Fortinet)</span></div>
+          <div><span class="p">▸</span> <span class="o">Sauvegarde &amp; PRA</span></div>
+          <div><span class="p">▸</span> <span class="o">Supervision &amp; support</span></div>
+          <div style="height:8px"></div>
+          <div><span class="c">$</span> <span class="o">status --availability</span></div>
+          <div><span class="g">→ ouvert aux opportunités</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Parcours professionnel</span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="exp">
+      <div class="job reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div class="job-title">Administrateur réseau et systèmes</div>
+            <div class="job-date">nov. 2023 — présent</div>
+          </div>
+          <div class="job-co">Computer Services Montpellier <span class="sep">·</span> Alternance <span class="sep">·</span> Sur site</div>
+          <ul>
+            <li>Mise en place et gestion de l'<strong>outil de supervision</strong> du parc</li>
+            <li><strong>Sauvegardes serveurs avec Veeam</strong> : configuration, réplication, suivi des jobs et restauration</li>
+            <li>Administration de la solution antivirus <strong>BitDefender GravityZone</strong></li>
+            <li><strong>Support utilisateur</strong> : gestion des tickets et assistance hotline (N1/N2)</li>
+            <li><strong>Préparation et configuration de serveurs</strong> et postes de travail</li>
+            <li>Administration <strong>Active Directory</strong> et sécurité réseau <strong>FortiGate</strong> (VPN IPsec, pare-feu, cloisonnement)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job alt reveal">
+        <div class="job-card">
+          <div class="job-top">
+            <div class="job-title">Développeur web</div>
+            <div class="job-date">mai — août 2023</div>
+          </div>
+          <div class="job-co">Institut de Génétique Humaine — UMR 9002 CNRS / Univ. Montpellier <span class="sep">·</span> Stage</div>
+          <ul>
+            <li>Étude et réalisation d'une <strong>interface dynamique</strong> en JavaScript</li>
+            <li>Développement avec les frameworks <strong>Vue.js</strong> et <strong>TypeScript</strong></li>
+            <li>Exploitation du <strong>graphe de connaissances IMGT-KG</strong> à partir de la documentation scientifique</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Stack technique</span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-cat reveal">
+        <h3>Infrastructure &amp; Systèmes</h3>
+        <div class="tags">
+          <span class="tag">Windows Server</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">Hyper-V</span>
+          <span class="tag">Synology NAS</span>
+          <span class="tag">Veeam B&amp;R</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">DNS / DHCP</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <h3>Réseau &amp; Sécurité</h3>
+        <div class="tags">
+          <span class="tag">FortiGate</span>
+          <span class="tag">FortiClient</span>
+          <span class="tag">VPN IPsec</span>
+          <span class="tag">Pare-feu / Policies</span>
+          <span class="tag">VLAN / Routage</span>
+          <span class="tag">BitDefender GravityZone</span>
+          <span class="tag">Supervision</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <h3>Développement &amp; Outils</h3>
+        <div class="tags">
+          <span class="tag">Vue.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">Git</span>
+          <span class="tag">Gestion de tickets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Formation &amp; Certifications</span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="two-col">
+      <div class="block reveal">
+        <h3>// Formation</h3>
+        <div class="item">
+          <div class="it-top">
+            <div class="it-title">Master 1 — Informatique</div>
+            <div class="it-date">2025 — 2026</div>
+          </div>
+          <div class="it-sub">Keyce Academy</div>
+        </div>
+        <div class="item">
+          <div class="it-top">
+            <div class="it-title">Licence — Informatique</div>
+            <div class="it-date">2022 — 2025</div>
+          </div>
+          <div class="it-sub">Keyce Academy</div>
+        </div>
+      </div>
+      <div class="block reveal">
+        <h3>// Certifications</h3>
+        <div class="item">
+          <div class="it-top">
+            <div class="it-title">TOEIC — Anglais professionnel</div>
+            <div class="it-date">janv. 2025</div>
+          </div>
+          <div class="it-sub">ETS · Test of English for International Communication</div>
+        </div>
+           <div class="item">
+          <div class="it-top">
+            <div class="it-title">Coordinateur de projets informatiques</div>
+          </div>
+          <div class="it-sub">Sup de Vinci — école d'informatique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow">Disponible</div>
+    <h2>Construisons une <span class="accent">infra solide</span></h2>
+    <p>Une question d'infrastructure, un projet réseau, une opportunité ? Je réponds rapidement.</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/anthony-a-mouawad/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn →</a>
+      
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Anthony Mouawad · Administrateur Systèmes &amp; Réseaux · Montpellier</p>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
